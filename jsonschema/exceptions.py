@@ -471,8 +471,6 @@ def best_match(errors, key=relevance):
 
     """
     best = max(errors, key=key, default=None)
-    if best is None:
-        return
 
     while best.context:
         # Calculate the minimum via nsmallest, because we don't recurse if
