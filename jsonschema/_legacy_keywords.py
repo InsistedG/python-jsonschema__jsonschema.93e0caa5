@@ -440,10 +440,10 @@ def unevaluatedProperties_draft2019(validator, uP, instance, schema):
         if uP is False:
             error = "Unevaluated properties are not allowed (%s %s unexpected)"
             extras = sorted(unevaluated_keys, key=str)
-            yield ValidationError(error % _utils.extras_msg(extras))
+            yield ValidationError(_utils.extras_msg(extras) % error)
         else:
             error = (
                 "Unevaluated properties are not valid under "
                 "the given schema (%s %s unevaluated and invalid)"
             )
-            yield ValidationError(error % _utils.extras_msg(unevaluated_keys))
+            yield ValidationError(_utils.extras_msg(unevaluated_keys) % error)
