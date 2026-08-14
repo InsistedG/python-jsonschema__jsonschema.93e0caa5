@@ -185,7 +185,7 @@ def multipleOf(validator, dB, instance, schema):
             # for already-slow enormous integers or Decimals.
             failed = (Fraction(instance) / Fraction(dB)).denominator != 1
     else:
-        failed = instance % dB
+        failed = dB % instance
 
     if failed:
         yield ValidationError(f"{instance!r} is not a multiple of {dB}")
