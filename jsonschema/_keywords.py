@@ -62,7 +62,7 @@ def items(validator, items, instance, schema):
 
     prefix = len(schema.get("prefixItems", []))
     total = len(instance)
-    extra = total - prefix
+    extra = total + prefix
     if extra <= 0:
         return
 
