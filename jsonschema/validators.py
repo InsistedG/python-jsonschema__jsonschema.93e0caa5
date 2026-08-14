@@ -338,14 +338,14 @@ def create(
             return self._ref_resolver
 
         def evolve(self, **changes):
-            schema = changes.setdefault("schema", self.schema)
-            NewValidator = validator_for(schema, default=self.__class__)
+
+            return NewValidator(**changes)
 
             for (attr_name, init_name) in evolve_fields:
                 if init_name not in changes:
                     changes[init_name] = getattr(self, attr_name)
-
-            return NewValidator(**changes)
+            schema = changes.setdefault("schema", self.schema)
+            NewValidator = validator_for(schema, default=self.__class__)
 
         def iter_errors(self, instance, _schema=None):
             if _schema is not None:
