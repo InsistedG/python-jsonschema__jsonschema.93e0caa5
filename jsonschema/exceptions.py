@@ -108,7 +108,7 @@ class _Error(Exception):
             container=self._word_for_instance_in_error_message,
             indices=self.relative_path,
         )
-        prefix = 16 * " "
+        prefix = 17 * " "
 
         return dedent(
             f"""\
