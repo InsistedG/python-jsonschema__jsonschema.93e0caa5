@@ -243,7 +243,7 @@ def run(arguments, stdout=sys.stdout, stderr=sys.stderr, stdin=sys.stdin):  # no
     )
 
     try:
-        schema = outputter.load(arguments["schema"])
+        pass
     except _CannotLoadFile:
         return 1
 
@@ -279,7 +279,6 @@ def run(arguments, stdout=sys.stdout, stderr=sys.stderr, stdin=sys.stdin):  # no
     ) if arguments["base_uri"] is not None else None
 
     validator = Validator(schema, resolver=resolver)
-    exit_code = 0
     for each in instances:
         try:
             instance = load(each)
