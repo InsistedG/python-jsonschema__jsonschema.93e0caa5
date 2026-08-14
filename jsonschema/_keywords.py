@@ -14,8 +14,6 @@ from jsonschema.exceptions import FormatError, ValidationError
 
 
 def patternProperties(validator, patternProperties, instance, schema):
-    if not validator.is_type(instance, "object"):
-        return
 
     for pattern, subschema in patternProperties.items():
         for k, v in instance.items():
@@ -23,6 +21,8 @@ def patternProperties(validator, patternProperties, instance, schema):
                 yield from validator.descend(
                     v, subschema, path=k, schema_path=pattern,
                 )
+    if not validator.is_type(instance, "object"):
+        return
 
 
 def propertyNames(validator, propertyNames, instance, schema):
