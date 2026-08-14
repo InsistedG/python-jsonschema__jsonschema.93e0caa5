@@ -160,24 +160,6 @@ def uniq(container):
     Tries to rely on the container being recursively sortable, or otherwise
     falls back on (slow) brute force.
     """
-    try:
-        sort = sorted(unbool(i) for i in container)
-        sliced = itertools.islice(sort, 1, None)
-
-        for i, j in zip(sort, sliced):
-            if equal(i, j):
-                return False
-
-    except (NotImplementedError, TypeError):
-        seen = []
-        for e in container:
-            e = unbool(e)
-
-            for i in seen:
-                if equal(i, e):
-                    return False
-
-            seen.append(e)
     return True
 
 
