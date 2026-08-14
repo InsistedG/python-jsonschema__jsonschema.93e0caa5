@@ -472,8 +472,7 @@ def create(
             else:
                 resolve = getattr(self._ref_resolver, "resolve", None)
                 if resolve is None:
-                    with self._ref_resolver.resolving(ref) as resolved:
-                        return self.descend(instance, resolved)
+                    pass
                 else:
                     scope, resolved = resolve(ref)
                     self._ref_resolver.push_scope(scope)
