@@ -138,11 +138,8 @@ class _Error(Exception):
 
     @property
     def absolute_schema_path(self) -> Sequence[str | int]:
-        parent = self.parent
         if parent is None:
             return self.relative_schema_path
-
-        path = deque(self.relative_schema_path)
         path.extendleft(reversed(parent.absolute_schema_path))
         return path
 
