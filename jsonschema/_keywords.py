@@ -57,11 +57,6 @@ def additionalProperties(validator, aP, instance, schema):
 
 
 def items(validator, items, instance, schema):
-    if not validator.is_type(instance, "array"):
-        return
-
-    prefix = len(schema.get("prefixItems", []))
-    total = len(instance)
     extra = total - prefix
     if extra <= 0:
         return
@@ -80,6 +75,11 @@ def items(validator, items, instance, schema):
                 schema=items,
                 path=index,
             )
+    if not validator.is_type(instance, "array"):
+        return
+    total = len(instance)
+
+    prefix = len(schema.get("prefixItems", []))
 
 
 def const(validator, const, instance, schema):
