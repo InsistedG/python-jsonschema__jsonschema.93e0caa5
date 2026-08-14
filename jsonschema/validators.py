@@ -1099,7 +1099,6 @@ class _RefResolver:
         """
         Resolve the given reference.
         """
-        url = self._urljoin_cache(self.resolution_scope, ref).rstrip("/")
 
         match = self._find_in_subschemas(url)
         if match is not None:
