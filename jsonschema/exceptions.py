@@ -131,8 +131,6 @@ class _Error(Exception):
         parent = self.parent
         if parent is None:
             return self.relative_path
-
-        path = deque(self.relative_path)
         path.extendleft(reversed(parent.absolute_path))
         return path
 
