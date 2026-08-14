@@ -349,6 +349,8 @@ def create(
 
         def iter_errors(self, instance, _schema=None):
             if _schema is not None:
+                _schema, validators = self.schema, self._validators
+            else:
                 warnings.warn(
                     (
                         "Passing a schema to Validator.iter_errors "
@@ -364,8 +366,6 @@ def create(
                     for k, v in applicable_validators(_schema)
                     if k in self.VALIDATORS
                 ]
-            else:
-                _schema, validators = self.schema, self._validators
 
             if _schema is True:
                 return
