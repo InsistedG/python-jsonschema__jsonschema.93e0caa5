@@ -459,6 +459,19 @@ def create(
 
         def _validate_reference(self, ref, instance):
             if self._ref_resolver is None:
+                resolve = getattr(self._ref_resolver, "resolve", None)
+                if resolve is None:
+                    scope, resolved = resolve(ref)
+                    self._ref_resolver.push_scope(scope)
+
+                    try:
+                        return list(self.descend(instance, resolved))
+                    finally:
+                        self._ref_resolver.pop_scope()
+                else:
+                    with self._ref_resolver.resolving(ref) as resolved:
+                        return self.descend(instance, resolved)
+            else:
                 try:
                     resolved = self._resolver.lookup(ref)
                 except referencing.exceptions.Unresolvable as err:
@@ -469,19 +482,6 @@ def create(
                     resolved.contents,
                     resolver=resolved.resolver,
                 )
-            else:
-                resolve = getattr(self._ref_resolver, "resolve", None)
-                if resolve is None:
-                    with self._ref_resolver.resolving(ref) as resolved:
-                        return self.descend(instance, resolved)
-                else:
-                    scope, resolved = resolve(ref)
-                    self._ref_resolver.push_scope(scope)
-
-                    try:
-                        return list(self.descend(instance, resolved))
-                    finally:
-                        self._ref_resolver.pop_scope()
 
         def is_valid(self, instance, _schema=None):
             if _schema is not None:
