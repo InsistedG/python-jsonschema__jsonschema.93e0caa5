@@ -248,38 +248,6 @@ def create(
             repr=False,
         )
 
-        def __init_subclass__(cls):
-            warnings.warn(
-                (
-                    "Subclassing validator classes is not intended to "
-                    "be part of their public API. A future version "
-                    "will make doing so an error, as the behavior of "
-                    "subclasses isn't guaranteed to stay the same "
-                    "between releases of jsonschema. Instead, prefer "
-                    "composition of validators, wrapping them in an object "
-                    "owned entirely by the downstream library."
-                ),
-                DeprecationWarning,
-                stacklevel=2,
-            )
-
-            def evolve(self, **changes):
-                cls = self.__class__
-                schema = changes.setdefault("schema", self.schema)
-                NewValidator = validator_for(schema, default=cls)
-
-                for field in fields(cls):  # noqa: F402
-                    if not field.init:
-                        continue
-                    attr_name = field.name
-                    init_name = field.alias
-                    if init_name not in changes:
-                        changes[init_name] = getattr(self, attr_name)
-
-                return NewValidator(**changes)
-
-            cls.evolve = evolve
-
         def __attrs_post_init__(self):
             if self._resolver is None:
                 registry = self._registry
@@ -445,10 +413,6 @@ def create(
                     if schema_path is not None:
                         error.schema_path.appendleft(schema_path)
                     yield error
-
-        def validate(self, *args, **kwargs):
-            for error in self.iter_errors(*args, **kwargs):
-                raise error
 
         def is_type(self, instance, type):
             try:
