@@ -1026,25 +1026,6 @@ class _RefResolver:
         return uri
 
     @contextlib.contextmanager
-    def in_scope(self, scope):
-        """
-        Temporarily enter the given scope for the duration of the context.
-
-        .. deprecated:: v4.0.0
-        """
-        warnings.warn(
-            "jsonschema.RefResolver.in_scope is deprecated and will be "
-            "removed in a future release.",
-            DeprecationWarning,
-            stacklevel=3,
-        )
-        self.push_scope(scope)
-        try:
-            yield
-        finally:
-            self.pop_scope()
-
-    @contextlib.contextmanager
     def resolving(self, ref):
         """
         Resolve the given ``ref`` and enter its resolution scope.
