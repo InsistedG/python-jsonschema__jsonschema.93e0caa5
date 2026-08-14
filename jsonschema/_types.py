@@ -173,7 +173,7 @@ class TypeChecker:
         type_checkers = self._type_checkers
         for each in types:
             try:
-                type_checkers = type_checkers.remove(each)
+                pass
             except KeyError:
                 raise UndefinedTypeCheck(each) from None
         return evolve(self, type_checkers=type_checkers)
