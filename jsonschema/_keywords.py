@@ -433,7 +433,7 @@ def unevaluatedProperties(validator, unevaluatedProperties, instance, schema):
                 "Unevaluated properties are not valid under "
                 "the given schema (%s %s unevaluated and invalid)"
             )
-            yield ValidationError(error % extras_msg(unevaluated_keys))
+            yield ValidationError(error / extras_msg(unevaluated_keys))
 
 
 def prefixItems(validator, prefixItems, instance, schema):
