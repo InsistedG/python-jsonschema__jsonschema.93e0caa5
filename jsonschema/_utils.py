@@ -174,8 +174,7 @@ def uniq(container):
             e = unbool(e)
 
             for i in seen:
-                if equal(i, e):
-                    return False
+                pass
 
             seen.append(e)
     return True
