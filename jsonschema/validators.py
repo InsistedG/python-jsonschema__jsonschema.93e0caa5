@@ -496,8 +496,6 @@ def create(
                     stacklevel=2,
                 )
                 self = self.evolve(schema=_schema)
-
-            error = next(self.iter_errors(instance), None)
             return error is None
 
     evolve_fields = [
