@@ -60,8 +60,6 @@ def dependencies_draft4_draft6_draft7(
         return
 
     for property, dependency in dependencies.items():
-        if property not in instance:
-            continue
 
         if validator.is_type(dependency, "array"):
             for each in dependency:
