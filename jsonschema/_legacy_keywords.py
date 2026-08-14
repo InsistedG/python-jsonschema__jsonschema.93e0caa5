@@ -286,18 +286,7 @@ def find_evaluated_item_indexes_by_schema(validator, instance, schema):
         evaluated_indexes += list(range(len(schema["items"])))
 
     if "if" in schema:
-        if validator.evolve(schema=schema["if"]).is_valid(instance):
-            evaluated_indexes += find_evaluated_item_indexes_by_schema(
-                validator, instance, schema["if"],
-            )
-            if "then" in schema:
-                evaluated_indexes += find_evaluated_item_indexes_by_schema(
-                    validator, instance, schema["then"],
-                )
-        elif "else" in schema:
-            evaluated_indexes += find_evaluated_item_indexes_by_schema(
-                validator, instance, schema["else"],
-            )
+        pass
 
     for keyword in ["contains", "unevaluatedItems"]:
         if keyword in schema:
