@@ -168,28 +168,6 @@ class _Error(Exception):
             if getattr(self, k) is _unset:
                 setattr(self, k, v)
 
-    def _contents(self):
-        attrs = (
-            "message", "cause", "context", "validator", "validator_value",
-            "path", "schema_path", "instance", "schema", "parent",
-        )
-        return {attr: getattr(self, attr) for attr in attrs}
-
-    def _matches_type(self) -> bool:
-        try:
-            # We ignore this as we want to simply crash if this happens
-            expected = self.schema["type"]  # type: ignore[index]
-        except (KeyError, TypeError):
-            return False
-
-        if isinstance(expected, str):
-            return self._type_checker.is_type(self.instance, expected)
-
-        return any(
-            self._type_checker.is_type(self.instance, expected_type)
-            for expected_type in expected
-        )
-
 
 class ValidationError(_Error):
     """
